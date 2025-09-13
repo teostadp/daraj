@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>جدول تنقيط النقطة الإدارية والنقطة التربوية</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        body {
+            font-family: 'Amiri', serif;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            color: #2c3e50;
+            line-height: 1.6;
+            padding: 0;
+            margin: 0;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .main-header {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 25px 0;
+            margin-bottom: 30px;
+            background: linear-gradient(to right, #1a3a8f, #2d5cc4);
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .main-header::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0,0 L100,0 L100,100 Z" fill="rgba(255,255,255,0.1)"/></svg>');
+            background-size: cover;
+        }
+        
+        .logo {
+            width: 100px;
+            height: 100px;
+            background-color: #fff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 25px rgba(0, 0, 0, 0.2);
+            margin-left: 25px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .logo i {
+            font-size: 50px;
+            color: #1a3a8f;
+        }
+        
+        .main-title {
+            font-size: 28px;
+            color: white;
+            text-align: center;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            position: relative;
+            z-index: 2;
+            padding: 0 15px;
+        }
+        
+        .table-container {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            padding: 25px;
+            margin-bottom: 35px;
+            overflow-x: auto;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 18px;
+            min-width: 700px;
+        }
+        
+        th, td {
+            padding: 16px;
+            text-align: center;
+            border: 1px solid #ddd;
+        }
+        
+        th {
+            background: linear-gradient(to bottom, #1a3a8f, #2d5cc4);
+            color: white;
+            font-weight: bold;
+            font-size: 19px;
+        }
+        
+        tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+        
+        tr:hover {
+            background-color: #e9ecef;
+            transform: translateY(-3px);
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        .rating-cell {
+            padding: 8px;
+            border-radius: 8px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+        
+        .rating-cell:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+        }
+        
+        .poor { 
+            background-color: #ffcccc; 
+            color: #d32f2f; 
+            border: 1px solid #ffaaaa;
+        }
+        
+        .average { 
+            background-color: #fff0cc; 
+            color: #ff8f00; 
+            border: 1px solid #ffddaa;
+        }
+        
+        .good { 
+            background-color: #e0f2f1; 
+            color: #00796b; 
+            border: 1px solid #aad5d0;
+        }
+        
+        .very-good { 
+            background-color: #e3f2fd; 
+            color: #1565c0; 
+            border: 1px solid #aaccee;
+        }
+        
+        .excellent { 
+            background-color: #e8f5e9; 
+            color: #2e7d32; 
+            border: 1px solid #aaddaa;
+        }
+        
+        .content-section {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            padding: 30px;
+            margin-bottom: 35px;
+        }
+        
+        .section-title {
+            color: #1a3a8f;
+            margin-bottom: 20px;
+            padding-bottom: 12px;
+            border-bottom: 3px solid #ff7e5f;
+            font-size: 24px;
+            position: relative;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .section-title::after {
+            content: "";
+            position: absolute;
+            bottom: -3px;
+            right: 0;
+            width: 30%;
+            height: 3px;
+            background: linear-gradient(to right, #1a3a8f, #2d5cc4);
+            transition: all 0.5s ease;
+        }
+        
+        .section-title:hover::after {
+            width: 100%;
+        }
+        
+        .section-title:hover {
+            color: #2d5cc4;
+            padding-right: 15px;
+        }
+        
+        .section-content {
+            line-height: 1.9;
+            font-size: 18px;
+        }
+        
+        .section-content p {
+            margin-bottom: 20px;
+            padding-right: 15px;
+            border-right: 2px solid transparent;
+            transition: all 0.3s ease;
+        }
+        
+        .section-content p:hover {
+            border-right: 2px solid #2d5cc4;
+            background-color: #f8f9fa;
+            padding-right: 20px;
+        }
+        
+        .highlight {
+            color: #1a3a8f;
+            font-weight: bold;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .highlight::after {
+            content: "";
+            position: absolute;
+            bottom: -2px;
+            right: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(to right, #1a3a8f, #2d5cc4);
+            transform: scaleX(0);
+            transform-origin: right;
+            transition: transform 0.3s ease;
+        }
+        
+        .highlight:hover::after {
+            transform: scaleX(1);
+        }
+        
+        footer {
+            background: linear-gradient(to right, #1a3a8f, #2d5cc4);
+            color: white;
+            text-align: center;
+            padding: 30px;
+            border-radius: 15px;
+            margin-top: 40px;
+            box-shadow: 0 -5px 20px rgba(0, 0, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        footer::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0,100 L100,100 L0,0 Z" fill="rgba(255,255,255,0.1)"/></svg>');
+            background-size: cover;
+        }
+        
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+            padding: 0 20px;
+        }
+        
+        .footer-left {
+            text-align: right;
+            font-size: 20px;
+            font-weight: bold;
+        }
+        
+        .footer-right {
+            text-align: left;
+            font-size: 20px;
+            font-weight: bold;
+        }
+        
+        @media (max-width: 768px) {
+            .main-header {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .logo {
+                margin-left: 0;
+                margin-bottom: 20px;
+            }
+            
+            .main-title {
+                font-size: 22px;
+            }
+            
+            th, td {
+                padding: 12px;
+                font-size: 16px;
+            }
+            
+            .section-title {
+                font-size: 22px;
+            }
+            
+            .section-content {
+                font-size: 17px;
+            }
+            
+            .footer-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .footer-left, .footer-right {
+                text-align: center;
+            }
+        }
+        
+        .pulse-animation {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(26, 58, 143, 0.7); }
+            70% { box-shadow: 0 0 0 12px rgba(26, 58, 143, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(26, 58, 143, 0); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="main-header">
+            <div class="logo">
+                <i class="fas fa-graduation-cap"></i>
+            </div>
+            <h1 class="main-title">
+                جدول تنقيط النقطة الإدارية والنقطة التربوية الخاص بجميع أسلاك التربية الوطنية
+            </h1>
+        </header>
+        
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>الدرجات</th>
+                        <th>دون الوسط</th>
+                        <th>متوسط</th>
+                        <th>جيد</th>
+                        <th>جيد جدا</th>
+                        <th>ممتاز</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>الدرجة الأولى</td>
+                        <td class="rating-cell poor">9 – 9.5</td>
+                        <td class="rating-cell average">10 – 10.5</td>
+                        <td class="rating-cell good">11 – 11.5</td>
+                        <td class="rating-cell very-good">12 – 12.5</td>
+                        <td class="rating-cell excellent">13 – 13.5</td>
+                    </tr>
+                    <tr>
+                        <td>الدرجة الثانية</td>
+                        <td class="rating-cell poor">9.5 – 10</td>
+                        <td class="rating-cell average">10.5 – 11</td>
+                        <td class="rating-cell good">11.5 – 12</td>
+                        <td class="rating-cell very-good">12.5 – 13</td>
+                        <td class="rating-cell excellent">13.5 – 14</td>
+                    </tr>
+                    <tr>
+                        <td>الدرجة الثالثة</td>
+                        <td class="rating-cell poor">10 – 10.5</td>
+                        <td class="rating-cell average">11 – 11.5</td>
+                        <td class="rating-cell good">12 – 12.5</td>
+                        <td class="rating-cell very-good">13 – 13.5</td>
+                        <td class="rating-cell excellent">14 – 14.5</td>
+                    </tr>
+                    <tr>
+                        <td>الدرجة الرابعة</td>
+                        <td class="rating-cell poor">10.5 – 11</td>
+                        <td class="rating-cell average">11.5 – 12</td>
+                        <td class="rating-cell good">12.5 – 13</td>
+                        <td class="rating-cell very-good">13.5 – 14</td>
+                        <td class="rating-cell excellent">14.5 – 15</td>
+                    </tr>
+                    <tr>
+                        <td>الدرجة الخامسة</td>
+                        <td class="rating-cell poor">11 – 11.5</td>
+                        <td class="rating-cell average">12.5 – 12.5</td>
+                        <td class="rating-cell good">13 – 13.5</td>
+                        <td class="rating-cell very-good">14 – 14.5</td>
+                        <td class="rating-cell excellent">15 – 15.5</td>
+                    </tr>
+                    <tr>
+                        <td>الدرجة السادسة</td>
+                        <td class="rating-cell poor">11.5 – 12</td>
+                        <td class="rating-cell average">12.5 – 13</td>
+                        <td class="rating-cell good">13.5 – 14</td>
+                        <td class="rating-cell very-good">14.5 – 15</td>
+                        <td class="rating-cell excellent">15.5 – 16</td>
+                    </tr>
+                    <tr>
+                        <td>الدرجة السابعة</td>
+                        <td class="rating-cell poor">12 – 12.5</td>
+                        <td class="rating-cell average">13 – 13.5</td>
+                        <td class="rating-cell good">14 – 14.5</td>
+                        <td class="rating-cell very-good">15 – 15.5</td>
+                        <td class="rating-cell excellent">16 – 16.5</td>
+                    </tr>
+                    <tr>
+                        <td>الدرجة الثامنة</td>
+                        <td class="rating-cell poor">12.5 – 13</td>
+                        <td class="rating-cell average">13.5 – 14</td>
+                        <td class="rating-cell good">14.5 – 15</td>
+                        <td class="rating-cell very-good">15.5 – 16</td>
+                        <td class="rating-cell excellent">16.5 – 17</td>
+                    </tr>
+                    <tr>
+                        <td>الدرجة التاسعة</td>
+                        <td class="rating-cell poor">13 – 13.5</td>
+                        <td class="rating-cell average">14 – 14.5</td>
+                        <td class="rating-cell good">15 – 15.5</td>
+                        <td class="rating-cell very-good">16 – 16.5</td>
+                        <td class="rating-cell excellent">17 – 17.5</td>
+                    </tr>
+                    <tr>
+                        <td>الدرجة العاشرة</td>
+                        <td class="rating-cell poor">13.5 – 14</td>
+                        <td class="rating-cell average">14.5 – 15</td>
+                        <td class="rating-cell good">15.5 – 16</td>
+                        <td class="rating-cell very-good">16.5 – 17</td>
+                        <td class="rating-cell excellent">17.5 – 18</td>
+                    </tr>
+                    <tr>
+                        <td>الدرجة الحادية عشر</td>
+                        <td class="rating-cell poor">14 – 14.5</td>
+                        <td class="rating-cell average">15 – 15.5</td>
+                        <td class="rating-cell good">16 – 16.5</td>
+                        <td class="rating-cell very-good">17 – 17.5</td>
+                        <td class="rating-cell excellent">18 – 18.5</td>
+                    </tr>
+                    <tr>
+                        <td>الدرجة الثانية عشر</td>
+                        <td class="rating-cell poor">14.5 – 15</td>
+                        <td class="rating-cell average">15.5 – 16</td>
+                        <td class="rating-cell good">16.5 – 17</td>
+                        <td class="rating-cell very-good">17.5 – 18</td>
+                        <td class="rating-cell excellent">19 – 19.5</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        
+        <div class="content-section">
+            <h2 class="section-title">الهدف من التنقيط الإداري والتربوي</h2>
+            <div class="section-content">
+                <p>يهدف التنقيط الإداري والتربوي إلى تقويم وتشجيع الموظف خلال مساره المهني يعتمد عليه لمكافئة ومعاقبة الموظف وهو محدد وفق جدول صادر عن مصالح وزارة التربية الوطنية ويعتمد عليه بالأساس للترقية في الدرجة والحركة والتأهيل.</p>
+            </div>
+        </div>
+        
+        <div class="content-section">
+            <h2 class="section-title">آلية التنقيط الإداري والتربوي</h2>
+            <div class="section-content">
+                <p>كل موظف لم يرتب في الدرجة 01 على الأقل لا يمكن ان يمنح نقطة لا تربوية وإدارية. كل موظف مرتب في الدرجة 01 على الأقل له الحق في نقطة تربوية بعد زيارة السيد المفتش تقييما لعمله بالقسم مرفوقة بتقرير كما له الحق في نقطة إدارية كل سنة يمنحها له مدير المؤسسة عادة ما تكون نتاج زيارة في أحد الأقسام.</p>
+            </div>
+        </div>
+        
+        <div class="content-section">
+            <h2 class="section-title">معايير التنقيط الإداري والتربوي</h2>
+            <div class="section-content">
+                <p>يجب ان تتوافق النقطة التربوية والنقطة الإدارية مع الدرجة التي يحوزها الموظف مثلا موظف مرتب في الدرجة3 سيكون مجال تنقيطه محصور بين 10( دون المتوسط ) و5'14 ( ممتاز ) حيث لا يمكن أن ينقط بنقطة أقل من 10 ولا أكبر من من 5'14 النقطة التربوية والنقطة الإدارية تندرج ضمن عملية تقييم عمل الأستاذ في القسم ومدى إستغلاله لمعارفه وموارد المادة والتحضير في المنزل ومن ناحية أخرى تقييم عمله بالمؤسسة وإنضباطه لذا فيمكن للنقطة التربوية والإدارية أن تتغير في مجال الدرجة التي يحوزها الموظف من نقطة دون المتوسط إلى نقطة ممتاز بمعنى ان موظف مرتب في الدرجة 03 وله نقطة تربوية 12 وزاره مفتش ووقف على تدهور في عمل الأستاذ فهنا يمكن للنقطة التربوية أن تتدحرج إلى أقل 12 وبالمثل النقطة الإدارية موظف غير منضبط يمكن لنقطته الإدارية أن تتدحرج فالغرض من التنقيط هو تقييم الموظف سنوي للوقوف على مدى قيامه بمهامه.</p>
+            </div>
+        </div>
+        
+        <div class="content-section">
+            <h2 class="section-title">بعض الأحكام الخاطئة</h2>
+            <div class="section-content">
+                <p>النقطة التربوية والإدارية ليس لها علاقة بصنف الموظف بل لها علاقة بالدرجة يعني أستاذ تعليم متوسط مرتب في الدرجة 03 وأستاذ ثانوي مرتب في الدرجة 03 فإن مجال التنقيط للدرجة 03 محصور بين 10 و5'14 لا توجد علاقة بين النقطة التربوية والإدارية فلايوجد نص يحدد العلاقة بينهما وكل ما يتواتره البعض بأن النقطة الإدارية يجب ان لا تقل عن النقطة التربوية لا أساس له من الصحة فالأولى تقييم لعمل الأستاذ مع التلميذ ومدى تطبيقه للمناهج والثانية تخص نشاط الأستاذ وعلاقته بمحيطه في المؤسسة.</p>
+            </div>
+        </div>
+        
+        <div class="content-section">
+            <h2 class="section-title">الموظفون المعنيون بالنقطة التربوية والنقطة الإدارية</h2>
+            <div class="section-content">
+                <p>أولا:أستاذ المدرسة الإبتدائية معني بالنقطة الإدارية بالإضافة إلى نقطة تربوية يعتمد عليها في الترقية لي الدرجات وكذلك الحركة حيث يشاع خطأ أن أستاذ المدرسة الإبتدائية غير معني بالنقطة الإدارية والحقيقة أنه معني بها ويمنحها مدير المدرسة الإبتدائية بإعتباره المسؤول المباشر عليه.</p>
+                <p>ثانيا : أستاذ التعليم المتوسط وأستاذ التعليم الثانوي كلاهما معنيان بالتنقيط التربوي والإداري ويعتمد عليهما في ترتيب الإستحقاق للترقية في الدرجة وفق القاعدة التالية : (النقطة التربوية ×6 + نقطة الإدارية ×4 ) /10 وكذا التنقيط في الحركة والتأهيل ولكل من العمليتين طريقة حساب.</p>
+                <p>ثالثا:((مستشار التربية ، الناظر، المقتصد، مشرف التربية، مساعد التربية)) يمنح المستشار والناظر والمقتصد نقطة تربوية من طرف مفتش الإدارة (المالية) ونقطة إدارية من طرف مدير المؤسسة يعتمد عليها كذلك للترقية في الدرجة وفق القاعدة (النقطة التربوية +النقطة الإدارية ) /2 ويخضعان لنفس شروط حركة وتأهيل الأستاذ أما بخصوص مشرف ومساعد التربية فيمنح نقطة إدارية فقط يعتمد للترقية في الدرجة.</p>
+            </div>
+        </div>
+        
+        <footer>
+            <div class="footer-content">
+                <div class="footer-left">
+                    تربويات أستاذ الابتدائي
+                </div>
+                <div class="footer-right">
+                    الأستاذ : ديقش كمال
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // تأثيرات للجدول عند التمرير
+            const tableRows = document.querySelectorAll('tr');
+            tableRows.forEach(row => {
+                row.addEventListener('mouseenter', () => {
+                    row.style.transition = 'all 0.3s ease';
+                });
+            });
+            
+            // تأثيرات للعناوين
+            const titles = document.querySelectorAll('.section-title');
+            titles.forEach(title => {
+                title.addEventListener('click', () => {
+                    const content = title.nextElementSibling;
+                    if (content.style.display === 'none') {
+                        content.style.display = 'block';
+                        title.style.color = '#1a3a8f';
+                    } else {
+                        content.style.display = 'none';
+                        title.style.color = '#2d5cc4';
+                    }
+                });
+            });
+            
+            // تأثيرات للخلايا
+            const ratingCells = document.querySelectorAll('.rating-cell');
+            ratingCells.forEach(cell => {
+                cell.addEventListener('mouseenter', () => {
+                    cell.classList.add('pulse-animation');
+                });
+                
+                cell.addEventListener('mouseleave', () => {
+                    cell.classList.remove('pulse-animation');
+                });
+            });
+            
+            // تأثيرات للنصوص المميزة
+            const highlights = document.querySelectorAll('.highlight');
+            highlights.forEach(highlight => {
+                highlight.addEventListener('mouseenter', () => {
+                    highlight.style.transform = 'translateY(-3px)';
+                    highlight.style.transition = 'all 0.3s ease';
+                });
+                
+                highlight.addEventListener('mouseleave', () => {
+                    highlight.style.transform = 'translateY(0)';
+                });
+            });
+        });
+    </script>
+</body>
+</html>
